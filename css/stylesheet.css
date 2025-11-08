@@ -219,3 +219,141 @@ a {
 .contact-card i {
     margin-right: 8px;
 }
+
+
+/* Skills carousel styles */
+.skills-carousel-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 2rem;
+    position: relative;
+}
+
+.carousel-control {
+    background: transparent;
+    border: none;
+    color: #3fd0c9;
+    font-size: 48px;
+    width: 64px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.15s ease, color 0.15s ease;
+    user-select: none;
+}
+.carousel-control:focus {
+    outline: 3px solid rgba(79, 233, 208, 0.25);
+    outline-offset: 4px;
+}
+.carousel-control.left { margin-left: 4px; }
+.carousel-control.right { margin-right: 4px; }
+
+.carousel-control:hover { transform: scale(1.05); color: #54f7ee; }
+
+/* viewport contains visible area */
+.carousel-viewport {
+    overflow: hidden;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    border-radius: 6px;
+}
+
+/* track is a flex row of slides */
+.carousel-track {
+    display: flex;
+    align-items: stretch;
+    gap: 1rem;
+    transition: transform 360ms cubic-bezier(.22,.9,.2,1);
+    will-change: transform;
+    padding: 1rem;
+}
+
+/* each slide */
+.skill-slide {
+    background: rgba(2, 39, 44, 0.6);
+    color: white;
+    border: 2px solid rgba(63,208,201,0.12);
+    border-radius: 10px;
+    padding: 18px;
+    box-sizing: border-box;
+    width: 320px; /* base width for a slide */
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    position: relative;
+}
+
+/* highlighted center slide style */
+.skill-slide.center {
+    transform: scale(1.06);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.45);
+    border-color: #3fd0c9;
+}
+
+/* badge image */
+.skill-slide img {
+    max-width: 140px;
+    height: auto;
+    opacity: 0.95;
+    margin-bottom: 8px;
+}
+
+/* years badge */
+.skill-years {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: rgba(63,208,201,0.12);
+    color: #ffd86b;
+    border: 2px solid rgba(255,215,107,0.18);
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+/* titles and desc */
+.skill-slide h3 {
+    margin: 10px 0 6px;
+    font-size: 1.35rem;
+}
+.skill-slide p {
+    font-size: 0.95rem;
+    line-height: 1.35;
+    color: #cfeee9;
+    margin: 0;
+    padding: 0 6px;
+}
+
+/* small-screen: show one slide only */
+@media (max-width: 767px) {
+    .skills-carousel-wrapper { gap: 0.5rem; }
+    .carousel-control { font-size: 36px; width: 48px; height: 48px; }
+    .carousel-track { padding: 0.5rem; gap: 0.6rem; }
+    .skill-slide { width: calc(100% - 2rem); max-width: 520px; }
+}
+
+/* large-screen: allow "peek" of neighbors */
+@media (min-width: 992px) {
+    .skill-slide { width: 340px; }
+    .carousel-viewport { max-width: 980px; }
+}
+
+/* Small visual note under carousel */
+.carousel-note {
+    margin-top: 10px;
+    font-size: 0.95rem;
+    color: #cfeee9;
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+    .carousel-track { transition: none; }
+    .skill-slide.center { transform: none; }
+}

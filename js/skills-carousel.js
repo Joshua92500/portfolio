@@ -1,0 +1,90 @@
+document.addEventListener('DOMContentLoaded', () => {
+  const skills = [
+    { id: 'office', name: 'Office', years: 7, img: 'images/Office_badge.png', alt: 'Office badge', desc: 'Power Automate, Excel VBA Spreadsheets, DAX, Power BI, Power Apps, and more' },
+    { id: 'python', name: 'Python', years: 7, img: 'images/Python_badge.png', alt: 'Python logo', desc: 'Backend web development, data science, pipelienes, scripting, and more' },
+    { id: 'r', name: 'R', years: 4, img: 'images/R_badge.png', alt: 'R logo', desc: 'Statistical analysis, data visualizations, financial modeling' },
+    { id: 'csharp', name: 'C#', years: 1, img: 'images/CSharp_badge.png', alt: 'C# language', desc: 'Multiplatform app development with .NET MAUI' },
+    { id: 'c', name: 'C', years: 1, img: 'images/C_badge.png', alt: 'C language', desc: 'Embedded systems, low-level utilities, and performance-focused code' },
+    // add more skills here
+  ];
+
+  const track = document.getElementById('skills-carousel');
+  const prevBtn = document.getElementById('skill-prev');
+  const nextBtn = document.getElementById('skill-next');
+  const note = document.getElementById('skills-note');
+  const viewport = document.querySelector('.carousel-viewport');
+
+  if (!track || !prevBtn || !nextBtn) return;
+
+  skills.forEach((s, idx) => {
+    const li = document.createElement('article');
+    li.className = 'skill-slide';
+    li.setAttribute('data-index', idx);
+    li.setAttribute('role', 'listitem');
+    li.innerHTML = `
+      <img src="${s.img}" alt="${s.alt || s.name}" loading="lazy" />
+      <div class="skill-years">${s.years} Years</div>
+      <h3>${s.name}</h3>
+      <p>${s.desc}</p>
+    `;
+    track.appendChild(li);
+  });
+
+  // State
+  let currentIndex = 0;
+
+  // Helpers
+  const slides = Array.from(track.querySelectorAll('.skill-slide'));
+  const slideCount = slides.length;
+
+  function updateNote() {
+    const s = skills[currentIndex];
+    note.textContent = `${s.name} — ${s.years} year${s.years === 1 ? '' : 's'}`;
+  }
+
+  function showIndex(index) {
+    currentIndex = ((index % slideCount) + slideCount) % slideCount;
+
+    const viewportWidth = viewport.clientWidth;
+    const slide = slides[currentIndex];
+    const slideLeft = slide.offsetLeft;
+    const slideWidth = slide.offsetWidth;
+
+    const centerX = (slideLeft + (slideWidth / 2)) - (viewportWidth / 2);
+    track.style.transform = `translateX(${ -centerX }px)`;
+
+    slides.forEach((s, i) => s.classList.toggle('center', i === currentIndex));
+
+    updateNote();
+  }
+
+  // Movement arrows
+  prevBtn.addEventListener('click', () => showIndex(currentIndex - 1));
+  nextBtn.addEventListener('click', () => showIndex(currentIndex + 1));
+
+  // Keyboard navigation
+  viewport.addEventListener('keydown', (ev) => {
+    if (ev.key === 'ArrowLeft') {
+      ev.preventDefault();
+      showIndex(currentIndex - 1);
+    } else if (ev.key === 'ArrowRight') {
+      ev.preventDefault();
+      showIndex(currentIndex + 1);
+    }
+  });
+
+  // Center a clicked slide
+  slides.forEach((s, i) => {
+    s.addEventListener('click', () => showIndex(i));
+  });
+
+  // Resize handler to re-center on viewport size changes
+  let resizeTimer = null;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => showIndex(currentIndex), 120);
+  });
+
+  // Initialize position
+  requestAnimationFrame(() => showIndex(1));
+});

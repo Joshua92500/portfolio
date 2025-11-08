@@ -27,12 +27,13 @@
                     <li class="nav-item"><a href="#skills" class="nav-link active theme1">About</a></li>
                     <li class="nav-item"><a href="#portfolio" class="nav-link theme1">Portfolio</a></li>
                     <li class="nav-item"><a href="#contact" class="nav-link theme1">Contact</a></li>
+                    <li class="nav-item"><a href="#resume" class="nav-link theme1">Resume</a></li>
                 </ul>
             </header>
         </div>
         <div style="height: 95px"></div>
-        <!-- Start Section Profile -->
 
+        <!-- Start Section Profile -->
         <div class="container d-flex justify-content-between">
             <div class="gap-2">
                 <h1 class="theme1" style="display: inline">Hello, <br />I am </h1>
@@ -67,38 +68,28 @@
                 <!--<button type="button" class="button2 btn btn-outline-info btn-lg px-4 me-sm-3 mb-3 fw-bold">Contact Me</button>-->
             </div>
         </div>
-        <div class="container theme1">[Sample Text Here]</div>
 
         <!-- Start Section Skills -->
         <div class="container px-4 py-5 text-center" id="skills">
             <h1 class="pb-2 border-bottom theme1">Skills</h1>
-            <div class="row g-4 py-5 row-cols-1 row-cols-lg-3">
-                <div class="feature col">
-                    <img src="/images/Office_badge.png" width="75" />
-                    <h3 class="fs-2 theme1">Office</h3>
-                    <p class="theme1">
-                        Paragraph of text beneath the heading to explain the heading. We'll add onto it with another
-                        sentence and probably just keep going until we run out of words.
-                    </p>
+
+            <div class="skills-carousel-wrapper">
+                <button class="carousel-control left" id="skill-prev" aria-label="Previous skill" title="Previous">
+                    <span aria-hidden="true">‹</span>
+                </button>
+
+                <div class="carousel-viewport" tabindex="0" aria-roledescription="carousel" aria-label="Skills carousel">
+                    <div class="carousel-track" id="skills-carousel" role="list"></div>
                 </div>
-                <div class="feature col">
-                    <img src="/images/Python_badge.png" width="130" />
-                    <h3 class="fs-2 theme1">Python</h3>
-                    <p class="theme1">
-                        Paragraph of text beneath the heading to explain the heading. We'll add onto it with another
-                        sentence and probably just keep going until we run out of words.
-                    </p>
-                </div>
-                <div class="feature col">
-                    <img src="/images/R_badge.png" width="90" />
-                    <h3 class="fs-2 theme1">R</h3>
-                    <p class="theme1">
-                        Paragraph of text beneath the heading to explain the heading. We'll add onto it with another
-                        sentence and probably just keep going until we run out of words.
-                    </p>
-                </div>
+
+                <button class="carousel-control right" id="skill-next" aria-label="Next skill" title="Next">
+                    <span aria-hidden="true">›</span>
+                </button>
             </div>
+
+            <div class="carousel-note theme1" id="skills-note" aria-live="polite"></div>
         </div>
+
 
         <!-- Start Section Timeline -->
         <div class="container py-5 text-center">
@@ -228,5 +219,6 @@
         </div>
 
         <script src="js/script.js"></script>
+        <script src="js/skills-carousel.js"></script>
     </body>
 </html>
