@@ -3,7 +3,7 @@
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>Portfolio</title>
+        <title>Joshua Hall</title>
         <link rel="icon" type="image/x-icon" href="/images/favicon.ico" />
         <link
             href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
@@ -78,7 +78,11 @@
                     <span aria-hidden="true">‹</span>
                 </button>
 
-                <div class="carousel-viewport" tabindex="0" aria-roledescription="carousel" aria-label="Skills carousel">
+                <div
+                    class="carousel-viewport"
+                    tabindex="0"
+                    aria-roledescription="carousel"
+                    aria-label="Skills carousel">
                     <div class="carousel-track" id="skills-carousel" role="list"></div>
                 </div>
 
@@ -90,75 +94,13 @@
             <div class="carousel-note theme1" id="skills-note" aria-live="polite"></div>
         </div>
 
-
         <!-- Start Section Timeline -->
         <div class="container py-5 text-center">
             <h1 class="pb-2 border-bottom theme1">Education and Experience</h1>
         </div>
-
         <div class="container" id="timeline">
             <div class="timeline-track">
-                <!-- Timeline circles -->
-                <div class="timeline-dot" data-pos="0" data-dir="right"></div>
-                <div class="timeline-dot" data-pos="1" data-dir="left"></div>
-                <div class="timeline-dot" data-pos="3" data-dir="right"></div>
-                <div class="timeline-dot" data-pos="6" data-dir="right"></div>
-                <!-- Education Entries -->
-                <div class="timeline-entry left theme1" data-start="1" data-end="3">
-                    <strong>2021 – 2024</strong><br />
-                    <a href="https://uew.pl/en/"><i>Wroclaw University of Economics and Business</i></a
-                    ><br />
-                    B.S. in Finance<br />
-                    <br />
-                    <ul>
-                        <li>Studied finance and business analysis in an international setting</li>
-                        <li>Developed proficiency in financial modeling and data analysis</li>
-                        <li>Applied programming skills using R and VBA for financial solutions</li>
-                    </ul>
-                </div>
-
-                <!-- Experience Entries -->
-                <div class="timeline-entry right theme1" data-start="0" data-end="3">
-                    <strong>2018 – 2024</strong><br />
-                    <i>Freelance</i><br />
-                    Full Stack Engineer & Data Specialist<br />
-                    <br />
-                    <ul>
-                        <li>Developed full-stack web apps using Python, SQL, etc.</li>
-                        <li>Conducted data analysis with Excel, Python, R, Power BI, and Tableau</li>
-                        <li>Designed and managed databases with complex SQL querying</li>
-                    </ul>
-                </div>
-
-                <div class="timeline-entry right theme1" data-start="3" data-end="6">
-                    <strong>2024 – 2025</strong><br />
-                    <a href="https://nashvillepressing.com/"><i>Nashville Record Pressing</i></a
-                    ><br />
-                    Business Systems Specialist<br />
-                    <br />
-                    <ul>
-                        <li>Developed proprietary software for real-time industrial monitoring and automation</li>
-                        <li>Built and integrated data pipelines and reporting systems with Python, R, and Power BI</li>
-                        <li>
-                            Automated workflows and improved accuracy through scripting, custom-built processes, and API
-                            integration
-                        </li>
-                    </ul>
-                </div>
-
-                <div class="timeline-entry right theme1" data-start="6" data-end="9">
-                    <strong>2025 – Present</strong><br />
-                    <a href="https://nashvillepressing.com/"><i>Nashville Record Pressing</i></a
-                    ><br />
-                    Systems Engineer<br />
-                    <br />
-                    <ul>
-                        <li>Lead software development initiatives for manufacturing workflows</li>
-                        <li>Managed and grew a software development team to deliver custom solutions</li>
-                        <li>Developed cross-platform applications and ERP integrations</li>
-                        <li>Optimized IT infrastructure, streamlining operations and reducing costs</li>
-                    </ul>
-                </div>
+                <!-- Populated by JS -->
             </div>
         </div>
 
@@ -220,5 +162,6 @@
 
         <script src="js/script.js"></script>
         <script src="js/skills-carousel.js"></script>
+        <script src="js/timeline.js"></script>
     </body>
 </html>
