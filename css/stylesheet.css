@@ -256,7 +256,6 @@ a {
 
 .carousel-control:hover { transform: scale(1.05); color: #54f7ee; }
 
-/* viewport contains visible area */
 .carousel-viewport {
     overflow: hidden;
     width: 100%;
@@ -265,7 +264,6 @@ a {
     border-radius: 6px;
 }
 
-/* track is a flex row of slides */
 .carousel-track {
     display: flex;
     align-items: stretch;
@@ -275,7 +273,6 @@ a {
     padding: 1rem;
 }
 
-/* each slide */
 .skill-slide {
     background: rgba(2, 39, 44, 0.6);
     color: white;
@@ -283,7 +280,7 @@ a {
     border-radius: 10px;
     padding: 18px;
     box-sizing: border-box;
-    width: 320px; /* base width for a slide */
+    width: 320px;
     flex: 0 0 auto;
     display: flex;
     flex-direction: column;
@@ -299,7 +296,6 @@ a {
     border-color: #3fd0c9;
 }
 
-/* badge image */
 .skill-slide img {
     max-width: 140px;
     height: auto;
@@ -307,7 +303,6 @@ a {
     margin-bottom: 8px;
 }
 
-/* years badge */
 .skill-years {
     position: absolute;
     top: 12px;
@@ -321,7 +316,6 @@ a {
     font-size: 14px;
 }
 
-/* titles and desc */
 .skill-slide h3 {
     margin: 10px 0 6px;
     font-size: 1.35rem;
@@ -334,7 +328,6 @@ a {
     padding: 0 6px;
 }
 
-/* small-screen: show one slide only */
 @media (max-width: 767px) {
     .skills-carousel-wrapper { gap: 0.5rem; }
     .carousel-control { font-size: 36px; width: 48px; height: 48px; }
@@ -342,21 +335,13 @@ a {
     .skill-slide { width: calc(100% - 2rem); max-width: 520px; }
 }
 
-/* large-screen: allow "peek" of neighbors */
 @media (min-width: 992px) {
     .skill-slide { width: 340px; }
     .carousel-viewport { max-width: 980px; }
 }
 
-/* Small visual note under carousel */
 .carousel-note {
     margin-top: 10px;
     font-size: 0.95rem;
     color: #cfeee9;
-}
-
-/* Respect reduced motion preference */
-@media (prefers-reduced-motion: reduce) {
-    .carousel-track { transition: none; }
-    .skill-slide.center { transform: none; }
 }
