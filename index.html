@@ -60,7 +60,7 @@
                     </div>
 
                     <div>
-                        <h5 class="theme3" style="text-align: start; padding-left: 32%; font-weight:">
+                        <h5 class="theme3" style="text-align: start; padding-left: 32%;">
                             <a href="#skills" class="theme3">
                                 Learn more <span class="material-symbols-outlined">arrow_downward</span>
                             </a>
@@ -69,9 +69,7 @@
                 </div>
 
                 <div class="text-end">
-                    <a href="#contact" class="button2 btn btn-outline-info btn-lg px-4 me-sm-3 mb-3 fw-bold"
-                        >Contact Me</a
-                    >
+                    <a href="#contact" class="button2 btn btn-outline-info btn-lg px-4 me-sm-3 mb-3 fw-bold">Contact Me</a>
                 </div>
             </div>
         </div>
@@ -115,27 +113,21 @@
         <div class="mt-5" id="portfolio">
             <div class="container text-center">
                 <h1 class="pb-2 border-bottom theme1">Portfolio and Projects</h1>
-                <div class="theme1">[Sample Text Here]</div>
             </div>
             <ul class="nav nav-pills justify-content-center py-3" style="font-size: 18px">
-                <li class="nav-item border-end"><a href="#all" class="nav-link portfolioitem">All</a></li>
-                <li class="nav-item border-end"><a href="#industrial" class="nav-link portfolioitem">Industrial</a></li>
-                <li class="nav-item border-end"><a href="#embedded" class="nav-link portfolioitem">Embedded</a></li>
-                <li class="nav-item border-end"><a href="#fullstack" class="nav-link portfolioitem">Full Stack</a></li>
-                <li class="nav-item border-end">
-                    <a href="#dataengineering" class="nav-link portfolioitem">Data Engineering</a>
-                </li>
-                <li class="nav-item border-end"><a href="#business" class="nav-link portfolioitem">Business</a></li>
-                <li class="nav-item border-end"><a href="#models" class="nav-link portfolioitem">Models</a></li>
-                <li class="nav-item"><a href="#statistics" class="nav-link portfolioitem">Statistics</a></li>
+                <li class="nav-item border-end"><a href="#" class="nav-link portfolioitem portfolio-filter active" data-filter="all">All</a></li>
+                <li class="nav-item border-end"><a href="#" class="nav-link portfolioitem portfolio-filter" data-filter="industrial">Industrial</a></li>
+                <li class="nav-item border-end"><a href="#" class="nav-link portfolioitem portfolio-filter" data-filter="embedded">Embedded</a></li>
+                <li class="nav-item border-end"><a href="#" class="nav-link portfolioitem portfolio-filter" data-filter="fullstack">Full Stack</a></li>
+                <li class="nav-item border-end"><a href="#" class="nav-link portfolioitem portfolio-filter" data-filter="dataengineering">Data Engineering</a></li>
+                <li class="nav-item border-end"><a href="#" class="nav-link portfolioitem portfolio-filter" data-filter="business">Business</a></li>
+                <li class="nav-item border-end"><a href="#" class="nav-link portfolioitem portfolio-filter" data-filter="models">Models</a></li>
+                <li class="nav-item"><a href="#" class="nav-link portfolioitem portfolio-filter" data-filter="statistics">Statistics</a></li>
             </ul>
-            <div class="container d-flex px-5">
-                <div class="col d-flex flex-column justify-content-between" style="height: 350px">
-                    <div class="row theme6bg" style="height: 48%">1</div>
-                    <div class="row theme6bg" style="height: 48%">2</div>
+            <div class="container px-5">
+                <div class="portfolio-grid" id="portfolio-grid">
+                    <!-- Populated by portfolio.js -->
                 </div>
-                <div class="col-6 mx-4 theme6bg">3</div>
-                <div class="col theme6bg">4</div>
             </div>
         </div>
 
@@ -171,5 +163,6 @@
         <script src="js/script.js"></script>
         <script src="js/skills-carousel.js"></script>
         <script src="js/timeline.js"></script>
+        <script src="js/portfolio.js"></script>
     </body>
 </html>

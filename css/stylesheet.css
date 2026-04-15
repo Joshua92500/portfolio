@@ -280,6 +280,104 @@ a {
 .portfolioitem:hover  { color: var(--color-green); }
 .portfolioitem:active { color: red; text-decoration: underline; }
 
+.portfolio-filter.active {
+    color: var(--color-bg-dark) !important;
+    background-color: var(--color-green);
+}
+
+/* --- Portfolio Grid --- */
+.portfolio-grid {
+    display: grid;
+    grid-template-areas:
+        "top-left  featured  side-tall"
+        "bot-left  featured  side-tall";
+    grid-template-columns: 1fr 2fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 16px;
+    height: 420px;
+}
+
+.portfolio-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+    border: 2px solid rgba(63, 208, 201, 0.15);
+    background-color: var(--color-bg-dark);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.portfolio-card:hover {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 18px rgba(63, 208, 201, 0.35);
+}
+
+.portfolio-card--empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.portfolio-empty-label {
+    color: var(--color-text-muted);
+    font-size: 1rem;
+    opacity: 0.5;
+}
+
+.portfolio-card__link {
+    display: block;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    text-decoration: none;
+    color: inherit;
+}
+
+.portfolio-card__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+}
+.portfolio-card:hover .portfolio-card__img {
+    transform: scale(1.05);
+}
+
+.portfolio-card__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(2, 39, 44, 0.92) 0%, transparent 60%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 16px;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+.portfolio-card:hover .portfolio-card__overlay { opacity: 1; }
+
+.portfolio-card__title {
+    color: var(--color-text);
+    font-size: 1.15rem;
+    margin: 0 0 4px;
+}
+
+.portfolio-card__subtitle {
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
+    margin: 0 0 8px;
+}
+
+.portfolio-card__tags { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.portfolio-tag {
+    background: rgba(63, 208, 201, 0.15);
+    color: var(--color-accent);
+    border-radius: 999px;
+    padding: 2px 10px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
 /* ============================================================
    Contact
    ============================================================ */
@@ -362,6 +460,16 @@ a {
         right: auto !important;
         height: auto !important;
         overflow: visible;
+    }
+    .portfolio-grid {
+        grid-template-areas:
+            "featured"
+            "side-tall"
+            "top-left"
+            "bot-left";
+        grid-template-columns: 1fr;
+        grid-template-rows: 280px 200px 200px 200px;
+        height: auto;
     }
 }
 
