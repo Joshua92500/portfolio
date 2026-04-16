@@ -1,107 +1,69 @@
+/* ============================================================
+   CSS Custom Properties
+   ============================================================ */
+:root {
+    --color-bg:          #03353c;
+    --color-bg-dark:     #02272c;
+    --color-accent:      #3fd0c9;
+    --color-accent-bright: #54f7ee;
+    --color-green:       #2faf7e;
+    --color-green-dark:  #449342;
+    --color-text:        white;
+    --color-text-muted:  #cfeee9;
+    --color-text-light:  #c1f6ec;
+    --color-gold:        #ffd86b;
+}
+
+/* ============================================================
+   Base
+   ============================================================ */
 body {
-    background-color: #03353c;
+    background-color: var(--color-bg);
     font-family: Tahoma, Verdana, sans-serif;
 }
 
 a {
-    color: white;
+    color: var(--color-text);
     text-decoration: none;
 }
 
-.button2:focus { outline: none; box-shadow: none; }
+/* ============================================================
+   Theme Utility Classes
+   ============================================================ */
+.theme1 { color: var(--color-text); }
+.theme2 { color: var(--color-accent); }
+.theme3 { color: var(--color-green); }
+.theme4 { color: var(--color-green-dark); }
+.theme5 { color: var(--color-bg); }
+.theme6 { color: var(--color-bg-dark); }
+.theme6bg { background-color: var(--color-bg-dark); }
 
+/* ============================================================
+   Header / Navigation
+   ============================================================ */
 .header {
-    background-color: #02272c;
+    background-color: var(--color-bg-dark);
     border-radius: 0 0 8px 8px;
 }
+
 .nav-pills {
-    --bs-nav-pills-link-active-bg: #2faf7e;
-}
-
-.theme1 {
-    color: white;
-} /*#c1f6ec*/
-.theme2 {
-    color: #3fd0c9;
-}
-.theme3 {
-    color: #2faf7e;
-}
-.theme4 {
-    color: #449342;
-}
-.theme5 {
-    color: #03353c;
-}
-.theme6 {
-    color: #02272c;
-}
-.theme6bg {
-    background-color: #02272c;
-}
-
-.expdiv {
-    border: solid;
-    border-color: #3fd0c9;
-    border-radius: 10px;
-}
-
-.outer-circle {
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-    border: 3px solid #3fd0c9;
-    border-color: #3fd0c9;
-    background-color: transparent;
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.inner-circle {
-    width: 15px;
-    height: 15px;
-    border-radius: 50%;
-    background-color: #3fd0c9;
-}
-
-.dotted-line {
-    position: absolute;
-    width: 670%;
-    height: 0;
-    border-top: 5px dotted #3fd0c9;
-    top: 50%;
-    left: 100%;
-    transform: translateY(-50%);
+    --bs-nav-pills-link-active-bg: var(--color-green);
 }
 
 .button2 {
-    color: #c1f6ec;
-    border-color: #2faf7e;
+    color: var(--color-text-light);
+    border-color: var(--color-green);
     border-width: medium;
 }
-.portfolioitem {
-    padding: 0 35px 0 35px;
-    color: white;
-}
-.portfolioitem:hover {
-    color: #2faf7e;
-}
+.button2:focus { outline: none; box-shadow: none; }
 
-.portfolioitem:active {
-    color: red;
-    text-decoration: underline;
-}
-/*.portfolioitem:visited{
-    color:white;
-}*/
-
+/* ============================================================
+   Hero / Profile Section
+   ============================================================ */
 .notchedbox {
-    /*transition: all 0.4s ease-in-out; */
     width: 65%;
     height: 100%;
-    background-color: #02272c;
+    background-color: var(--color-bg-dark);
     left: 0;
     top: 0;
     z-index: 0;
@@ -109,14 +71,102 @@ a {
     clip-path: polygon(0% 0%, 100% 0%, 100% 500%, 0% 0%);
 }
 
-.contactItem {
-    border-radius: 7px;
-    background-color: #02272c;
-    color: #3fd0c9;
-    font-size: 12px;
-    text-align: center;
+/* ============================================================
+   Skills Carousel
+   ============================================================ */
+.skills-carousel-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 2rem;
+    position: relative;
 }
 
+.carousel-viewport {
+    overflow: hidden;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    border-radius: 6px;
+}
+
+.carousel-track {
+    display: flex;
+    align-items: stretch;
+    gap: 1rem;
+    transition: transform 360ms cubic-bezier(.22, .9, .2, 1);
+    will-change: transform;
+    padding: 1rem;
+}
+
+.carousel-control {
+    background: transparent;
+    border: none;
+    color: var(--color-accent);
+    font-size: 48px;
+    width: 64px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.15s ease, color 0.15s ease;
+    user-select: none;
+}
+.carousel-control:focus  { outline: 3px solid rgba(79, 233, 208, 0.25); outline-offset: 4px; }
+.carousel-control:hover  { transform: scale(1.05); color: var(--color-accent-bright); }
+.carousel-control.left   { margin-left: 4px; }
+.carousel-control.right  { margin-right: 4px; }
+
+.carousel-note {
+    margin-top: 10px;
+    font-size: 0.95rem;
+    color: var(--color-text-muted);
+}
+
+/* --- Skill Slide Cards --- */
+.skill-slide {
+    background: rgba(2, 39, 44, 0.6);
+    color: var(--color-text);
+    border: 2px solid rgba(63, 208, 201, 0.12);
+    border-radius: 10px;
+    padding: 18px;
+    box-sizing: border-box;
+    width: 320px;
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    position: relative;
+}
+
+.skill-slide.center {
+    transform: scale(1.06);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+    border-color: var(--color-accent);
+}
+
+.skill-slide img { max-width: 140px; height: auto; opacity: 0.95; margin-bottom: 8px; }
+.skill-slide h3  { margin: 10px 0 6px; font-size: 1.35rem; }
+.skill-slide p   { font-size: 0.95rem; line-height: 1.35; color: var(--color-text-muted); margin: 0; padding: 0 6px; }
+
+.skill-years {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: rgba(63, 208, 201, 0.12);
+    color: var(--color-gold);
+    border: 2px solid rgba(255, 215, 107, 0.18);
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+/* ============================================================
+   Timeline
+   ============================================================ */
 #timeline {
     position: relative;
     width: 100%;
@@ -133,28 +183,22 @@ a {
     left: 50%;
     transform: translateX(-50%);
     width: 4px;
-    background: #3fd0c9;
+    background: var(--color-accent);
     opacity: 0.4;
 }
 
 .timeline-entry {
     position: absolute;
     width: 45%;
-    border: 1px solid #3fd0c9;
+    border: 1px solid var(--color-accent);
     border-radius: 10px;
     padding: 0.8rem;
     background-color: rgba(2, 39, 44, 0.8);
     overflow: hidden;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
 }
-
-.timeline-entry.left {
-    left: 0;
-}
-
-.timeline-entry.right {
-    right: 0;
-}
+.timeline-entry.left  { left: 0; }
+.timeline-entry.right { right: 0; }
 
 .timeline-dot {
     position: absolute;
@@ -163,7 +207,7 @@ a {
     width: 14px;
     height: 14px;
     border-radius: 50%;
-    background-color: #3fd0c9;
+    background-color: var(--color-accent);
     box-shadow: 0 0 0 4px rgba(63, 208, 201, 0.4);
     z-index: 5;
 }
@@ -171,19 +215,69 @@ a {
 .timeline-line {
     position: absolute;
     width: 5%;
-    border-top: 4px dotted #3fd0c9; /* thicker line */
+    border-top: 4px dotted var(--color-accent);
     top: 0;
     z-index: 1;
-    opacity: 0.9; /* slightly more visible */
+    opacity: 0.9;
+}
+.timeline-line.left  { left: 50%; transform: translateX(-100%); }
+.timeline-line.right { left: 50%; }
+
+/* --- Experience Decorations (circles + dotted connector) --- */
+.expdiv {
+    border: solid;
+    border-color: var(--color-accent);
+    border-radius: 10px;
 }
 
-.timeline-line.left {
-    left: 50%;
-    transform: translateX(-100%);
+.outer-circle {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 3px solid var(--color-accent);
+    background-color: transparent;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-.timeline-line.right {
-    left: 50%;
+.inner-circle {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background-color: var(--color-accent);
+}
+
+.dotted-line {
+    position: absolute;
+    width: 670%;
+    height: 0;
+    border-top: 5px dotted var(--color-accent);
+    top: 50%;
+    left: 100%;
+    transform: translateY(-50%);
+}
+
+/* ============================================================
+   Portfolio
+   ============================================================ */
+.portfolioitem {
+    padding: 0 35px;
+    color: var(--color-text);
+}
+.portfolioitem:hover  { color: var(--color-green); }
+.portfolioitem:active { color: red; text-decoration: underline; }
+
+/* ============================================================
+   Contact
+   ============================================================ */
+.contactItem {
+    border-radius: 7px;
+    background-color: var(--color-bg-dark);
+    color: var(--color-accent);
+    font-size: 12px;
+    text-align: center;
 }
 
 .contact-grid {
@@ -196,152 +290,36 @@ a {
 
 .contact-card {
     background-color: rgba(5, 50, 55, 0.9);
-    border: 2px solid #3fd0c9;
+    border: 2px solid var(--color-accent);
     border-radius: 12px;
     padding: 15px 25px;
     text-align: center;
     font-size: 18px;
-    color: #3fd0c9;
+    color: var(--color-accent);
     transition: all 0.25s ease-in-out;
     box-shadow: 0 0 12px rgba(63, 208, 201, 0.3);
     width: 100%;
     max-width: 300px;
 }
-
-.contact-card a {
-    color: inherit;
-    text-decoration: none;
-}
-
+.contact-card a { color: inherit; text-decoration: none; }
+.contact-card i { margin-right: 8px; }
 .contact-card:hover {
     transform: translateY(-4px) scale(1.03);
     box-shadow: 0 0 20px rgba(63, 208, 201, 0.7);
-    border-color: #54f7ee;
+    border-color: var(--color-accent-bright);
 }
 
-.contact-card i {
-    margin-right: 8px;
-}
-
-
-/* Skills carousel styles */
-.skills-carousel-wrapper {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    margin-top: 2rem;
-    position: relative;
-}
-
-.carousel-control {
-    background: transparent;
-    border: none;
-    color: #3fd0c9;
-    font-size: 48px;
-    width: 64px;
-    height: 64px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: transform 0.15s ease, color 0.15s ease;
-    user-select: none;
-}
-.carousel-control:focus {
-    outline: 3px solid rgba(79, 233, 208, 0.25);
-    outline-offset: 4px;
-}
-.carousel-control.left { margin-left: 4px; }
-.carousel-control.right { margin-right: 4px; }
-
-.carousel-control:hover { transform: scale(1.05); color: #54f7ee; }
-
-.carousel-viewport {
-    overflow: hidden;
-    width: 100%;
-    max-width: 1100px;
-    margin: 0 auto;
-    border-radius: 6px;
-}
-
-.carousel-track {
-    display: flex;
-    align-items: stretch;
-    gap: 1rem;
-    transition: transform 360ms cubic-bezier(.22,.9,.2,1);
-    will-change: transform;
-    padding: 1rem;
-}
-
-.skill-slide {
-    background: rgba(2, 39, 44, 0.6);
-    color: white;
-    border: 2px solid rgba(63,208,201,0.12);
-    border-radius: 10px;
-    padding: 18px;
-    box-sizing: border-box;
-    width: 320px;
-    flex: 0 0 auto;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    position: relative;
-}
-
-/* highlighted center slide style */
-.skill-slide.center {
-    transform: scale(1.06);
-    box-shadow: 0 8px 20px rgba(0,0,0,0.45);
-    border-color: #3fd0c9;
-}
-
-.skill-slide img {
-    max-width: 140px;
-    height: auto;
-    opacity: 0.95;
-    margin-bottom: 8px;
-}
-
-.skill-years {
-    position: absolute;
-    top: 12px;
-    right: 12px;
-    background: rgba(63,208,201,0.12);
-    color: #ffd86b;
-    border: 2px solid rgba(255,215,107,0.18);
-    padding: 6px 10px;
-    border-radius: 999px;
-    font-weight: 700;
-    font-size: 14px;
-}
-
-.skill-slide h3 {
-    margin: 10px 0 6px;
-    font-size: 1.35rem;
-}
-.skill-slide p {
-    font-size: 0.95rem;
-    line-height: 1.35;
-    color: #cfeee9;
-    margin: 0;
-    padding: 0 6px;
-}
-
+/* ============================================================
+   Responsive
+   ============================================================ */
 @media (max-width: 767px) {
     .skills-carousel-wrapper { gap: 0.5rem; }
     .carousel-control { font-size: 36px; width: 48px; height: 48px; }
-    .carousel-track { padding: 0.5rem; gap: 0.6rem; }
-    .skill-slide { width: calc(100% - 2rem); max-width: 520px; }
+    .carousel-track   { padding: 0.5rem; gap: 0.6rem; }
+    .skill-slide      { width: calc(100% - 2rem); max-width: 520px; }
 }
 
 @media (min-width: 992px) {
-    .skill-slide { width: 340px; }
+    .skill-slide      { width: 340px; }
     .carousel-viewport { max-width: 980px; }
-}
-
-.carousel-note {
-    margin-top: 10px;
-    font-size: 0.95rem;
-    color: #cfeee9;
 }
