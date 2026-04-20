@@ -390,18 +390,21 @@ a {
 }
 
 .contact-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    display: flex;
+    flex-wrap: wrap;
     gap: 20px;
-    justify-items: center;
+    justify-content: center;
     margin-top: 30px;
+    max-width: 1050px;
+    margin-left: auto;
+    margin-right: auto;
 }
 
 .contact-card {
     background-color: rgba(5, 50, 55, 0.9);
     border: 2px solid var(--color-accent);
     border-radius: 12px;
-    padding: 15px 25px;
+    padding: 0;
     text-align: center;
     font-size: 18px;
     color: var(--color-accent);
@@ -409,8 +412,21 @@ a {
     box-shadow: 0 0 12px rgba(63, 208, 201, 0.3);
     width: 100%;
     max-width: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 60px;
 }
-.contact-card a { color: inherit; text-decoration: none; }
+.contact-card a { 
+    color: inherit;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    padding: 15px 25px;
+}
 .contact-card i { margin-right: 8px; }
 .contact-card:hover {
     transform: translateY(-4px) scale(1.03);
@@ -440,6 +456,14 @@ a {
     .carousel-control { font-size: 36px; width: 48px; height: 48px; }
     .carousel-track   { padding: 0.5rem; gap: 0.6rem; }
     .skill-slide      { width: calc(100% - 2rem); max-width: 520px; }
+
+    /* Contact Grid: single column on mobile */
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+    .contact-card:last-child {
+        grid-column: 1 / 2;
+    }
 
     /* Timeline: stack single-column */
     #timeline { height: auto !important; }
@@ -473,7 +497,20 @@ a {
     }
 }
 
+@media (min-width: 768px) and (max-width: 991px) {
+    /* Contact Grid stays centered */
+    .contact-grid {
+        justify-content: center;
+    }
+}
+
 @media (min-width: 992px) {
     .skill-slide      { width: 340px; }
     .carousel-viewport { max-width: 980px; }
+
+    /* Contact Grid: ensure 3 on top, 2 on bottom */
+    .contact-card {
+        flex-basis: 280px;
+        flex-shrink: 0;
+    }
 }
