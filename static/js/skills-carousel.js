@@ -5,10 +5,14 @@ document.addEventListener('DOMContentLoaded', () => {
     { id: 'office', name: 'Office', startYear: 2018, img: 'static/images/badges/Office_badge.png', alt: 'Office badge', desc: 'Power Automate, Excel VBA Spreadsheets, DAX, Power BI, Power Apps, and more' },
     { id: 'python', name: 'Python', startYear: 2018, img: 'static/images/badges/Python_badge.png', alt: 'Python logo', desc: 'Backend web development, data science, pipelienes, scripting, and more' },
     { id: 'r', name: 'R', startYear: 2021, img: 'static/images/badges/R_badge.png', alt: 'R logo', desc: 'Statistical analysis, data visualizations, financial modeling' },
-    { id: 'csharp', name: 'C#', startYear: 2024, img: 'static/images/badges/CSharp_badge.png', alt: 'C# language', desc: 'Multiplatform app development with .NET MAUI' },
-    { id: 'c', name: 'C', startYear: 2024, img: 'static/images/badges/C_badge.png', alt: 'C language', desc: 'Embedded systems, low-level utilities, and performance-focused code' },
+    { id: 'csharp', name: 'C#', startYear: 2025, img: 'static/images/badges/CSharp_badge.png', alt: 'C# language', desc: 'Multiplatform app development with .NET MAUI' },
+    { id: 'c', name: 'C', startYear: 2025, img: 'static/images/badges/C_badge.png', alt: 'C language', desc: 'Embedded systems, low-level utilities, and performance-focused code' },
+    { id: 'cobol', name: 'COBOL', startYear: 2026, img: 'static/images/badges/cobol_badge.png', alt: 'COBOL language', desc: 'Legacy systems, business applications, and mainframe development' },
     // add more skills here
-  ].map(skill => ({ ...skill, years: getYearsExperience(skill.startYear) }));
+  ].map(skill => {
+    const years = getYearsExperience(skill.startYear);
+    return { ...skill, years, yearsDisplay: years < 1 ? '<1' : years };
+  });
 
   const track = document.getElementById('skills-carousel');
   const prevBtn = document.getElementById('skill-prev');
@@ -25,7 +29,7 @@ document.addEventListener('DOMContentLoaded', () => {
     li.setAttribute('role', 'listitem');
     li.innerHTML = `
       <img src="${s.img}" alt="${s.alt || s.name}" loading="lazy" />
-      <div class="skill-years">${s.years} Years</div>
+      <div class="skill-years">${s.yearsDisplay} Year${s.yearsDisplay === '<1' ? '' : s.years === 1 ? '' : 's'}</div>
       <h3>${s.name}</h3>
       <p>${s.desc}</p>
     `;
@@ -41,7 +45,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function updateNote() {
     const s = skills[currentIndex];
-    note.textContent = `${s.name} — ${s.years} year${s.years === 1 ? '' : 's'}`;
+    const yearText = s.yearsDisplay === '<1' ? '<1 year' : `${s.years} year${s.years === 1 ? '' : 's'}`;
+    note.textContent = `${s.name} — ${yearText}`;
   }
 
   function showIndex(index) {
