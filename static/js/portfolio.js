@@ -3,7 +3,7 @@
    ============================================================
    HOW TO USE:
    1. Add project to PROJECTS array below
-   2. Drop thumbnail in images/portfolio/
+   2. Drop thumbnail in static/images/portfolio/
    3. Assign priority (1 = highest) and tags
    4. Layout auto-renders by priority
 
@@ -16,7 +16,7 @@ const PROJECTS = [
         id: "machine-monitor",
         title: "Machine Monitor",
         subtitle: "Live machine telemetry and status tracking using OPC UA protocol",
-        thumbnail: "images/portfolio/wonhee.gif",
+        thumbnail: "static/images/portfolio/wonhee.gif",
         tags: ["industrial", "embedded"],
         priority: 1,
         link: "#"
@@ -25,7 +25,7 @@ const PROJECTS = [
         id: "loan-amortization-cobol",
         title: "Loan Amortization in COBOL",
         subtitle: "COBOL implementation of a loan amortization schedule generator",
-        thumbnail: "images/portfolio/amortization_thumbnail.png",
+        thumbnail: "static/images/portfolio/amortization_thumbnail.png",
         tags: ["finance", "business", "models", "legacy"],
         priority: 4,
         link: "https://github.com/Joshua92500/loan-amortization-cobol"
@@ -34,7 +34,7 @@ const PROJECTS = [
         id: "sodalis",
         title: "Sodalis",
         subtitle: "AI Terminal Companion",
-        thumbnail: "images/portfolio/wonhee.gif",
+        thumbnail: "static/images/portfolio/wonhee.gif",
         tags: ["ai", "fullstack"],
         priority: 2,
         link: "https://github.com/Joshua92500/sodalis"
@@ -43,7 +43,7 @@ const PROJECTS = [
         id: "mqtt-publisher-c",
         title: "MQTT Publisher in C",
         subtitle: "Lightweight GPIO reader publishing to MQTT broker using libgpiod and libmosquitto",
-        thumbnail: "images/portfolio/mqtt_c_thumbnail.png",
+        thumbnail: "static/images/portfolio/mqtt_c_thumbnail.png",
         tags: ["industrial", "embedded", "iot"],
         priority: 6,
         link: "https://github.com/Joshua92500/mqtt-publisher-c"
@@ -52,7 +52,7 @@ const PROJECTS = [
         id: "md5-hasher-assembly",
         title: "MD5 Hasher in Assembly",
         subtitle: "x86-64 Assembly implementation of the MD5 hashing algorithm for Linux",
-        thumbnail: "images/portfolio/md5_asm_thumbnail.png",
+        thumbnail: "static/images/portfolio/md5_asm_thumbnail.png",
         tags: ["embedded", "cryptography", "legacy"],
         priority: 3,
         link: "https://github.com/Joshua92500/md5-hasher-asm"
@@ -61,7 +61,7 @@ const PROJECTS = [
         id: "portfolio-var-model",
         title: "Portfolio VaR Model",
         subtitle: "Monte Carlo Value at Risk (VaR) simulation for stock portfolios",
-        thumbnail: "images/portfolio/var_thumbnail.png",
+        thumbnail: "static/images/portfolio/var_thumbnail.png",
         tags: ["finance", "statistics", "models"],
         priority: 5,
         link: "https://github.com/Joshua92500/portfolio-var-model"
@@ -70,7 +70,7 @@ const PROJECTS = [
         id: "josh-halls-service-center",
         title: "Josh Hall's Service Center",
         subtitle: "Full-featured Django web application for managing auto service center operations",
-        thumbnail: "images/portfolio/jhsc_thumbnail.png",
+        thumbnail: "static/images/portfolio/jhsc_thumbnail.png",
         tags: ["fullstack", "web", "business"],
         priority: 5,
         link: "https://github.com/Joshua92500/josh-halls-service-center"
