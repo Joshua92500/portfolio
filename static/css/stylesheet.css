@@ -157,8 +157,9 @@ a {
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
     border-color: var(--color-accent);
 }
-
-.skill-slide img { max-width: 140px; height: auto; opacity: 0.95; margin-bottom: 8px; }
+.skill-slide img { max-width: 140px; width: 140px; height: 140px; object-fit: contain; opacity: 0.95; margin-bottom: 8px; transition: filter 360ms cubic-bezier(.22, .9, .2, 1); }
+.skill-slide.center img { filter: none; }
+.skill-slide:not(.center) img { filter: grayscale(100%); }
 .skill-slide h3  { margin: 10px 0 6px; font-size: 1.35rem; }
 .skill-slide p   { font-size: 0.95rem; line-height: 1.35; color: var(--color-text-muted); margin: 0; padding: 0 6px; }
 
