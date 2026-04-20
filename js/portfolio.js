@@ -12,15 +12,69 @@
    ============================================================ */
 
 const PROJECTS = [
-    // {
-    //     id: "example-project",
-    //     title: "Example Project",
-    //     subtitle: "Short tagline",
-    //     thumbnail: "images/portfolio/example.png",
-    //     tags: ["industrial", "fullstack"],
-    //     priority: 1,
-    //     link: "#"
-    // },
+    {
+        id: "machine-monitor",
+        title: "Machine Monitor",
+        subtitle: "Live machine telemetry and status tracking using OPC UA protocol",
+        thumbnail: "images/portfolio/wonhee.gif",
+        tags: ["industrial", "embedded"],
+        priority: 1,
+        link: "#"
+    },
+    {
+        id: "loan-amortization-cobol",
+        title: "Loan Amortization in COBOL",
+        subtitle: "COBOL implementation of a loan amortization schedule generator",
+        thumbnail: "images/portfolio/amortization_thumbnail.png",
+        tags: ["finance", "business", "models", "legacy"],
+        priority: 4,
+        link: "https://github.com/Joshua92500/loan-amortization-cobol"
+    },
+    {
+        id: "sodalis",
+        title: "Sodalis",
+        subtitle: "AI Terminal Companion",
+        thumbnail: "images/portfolio/wonhee.gif",
+        tags: ["ai", "fullstack"],
+        priority: 2,
+        link: "https://github.com/Joshua92500/sodalis"
+    },
+    {
+        id: "mqtt-publisher-c",
+        title: "MQTT Publisher in C",
+        subtitle: "Lightweight GPIO reader publishing to MQTT broker using libgpiod and libmosquitto",
+        thumbnail: "images/portfolio/mqtt_c_thumbnail.png",
+        tags: ["industrial", "embedded", "iot"],
+        priority: 6,
+        link: "https://github.com/Joshua92500/mqtt-publisher-c"
+    },
+    {
+        id: "md5-hasher-assembly",
+        title: "MD5 Hasher in Assembly",
+        subtitle: "x86-64 Assembly implementation of the MD5 hashing algorithm for Linux",
+        thumbnail: "images/portfolio/md5_asm_thumbnail.png",
+        tags: ["embedded", "cryptography", "legacy"],
+        priority: 3,
+        link: "https://github.com/Joshua92500/md5-hasher-asm"
+    },
+    {
+        id: "portfolio-var-model",
+        title: "Portfolio VaR Model",
+        subtitle: "Monte Carlo Value at Risk (VaR) simulation for stock portfolios",
+        thumbnail: "images/portfolio/var_thumbnail.png",
+        tags: ["finance", "statistics", "models"],
+        priority: 5,
+        link: "https://github.com/Joshua92500/portfolio-var-model"
+    },
+    {
+        id: "josh-halls-service-center",
+        title: "Josh Hall's Service Center",
+        subtitle: "Full-featured Django web application for managing auto service center operations",
+        thumbnail: "images/portfolio/jhsc_thumbnail.png",
+        tags: ["fullstack", "web", "business"],
+        priority: 5,
+        link: "https://github.com/Joshua92500/josh-halls-service-center"
+    },
 ];
 
 /*  LAYOUT_SLOTS — maps priority rank -> grid area name

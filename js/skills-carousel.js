@@ -1,12 +1,14 @@
 document.addEventListener('DOMContentLoaded', () => {
+  const getYearsExperience = (startYear) => new Date().getFullYear() - startYear;
+
   const skills = [
-    { id: 'office', name: 'Office', years: 7, img: 'images/Office_badge.png', alt: 'Office badge', desc: 'Power Automate, Excel VBA Spreadsheets, DAX, Power BI, Power Apps, and more' },
-    { id: 'python', name: 'Python', years: 7, img: 'images/Python_badge.png', alt: 'Python logo', desc: 'Backend web development, data science, pipelienes, scripting, and more' },
-    { id: 'r', name: 'R', years: 4, img: 'images/R_badge.png', alt: 'R logo', desc: 'Statistical analysis, data visualizations, financial modeling' },
-    { id: 'csharp', name: 'C#', years: 1, img: 'images/CSharp_badge.png', alt: 'C# language', desc: 'Multiplatform app development with .NET MAUI' },
-    { id: 'c', name: 'C', years: 1, img: 'images/C_badge.png', alt: 'C language', desc: 'Embedded systems, low-level utilities, and performance-focused code' },
+    { id: 'office', name: 'Office', startYear: 2018, img: 'images/Office_badge.png', alt: 'Office badge', desc: 'Power Automate, Excel VBA Spreadsheets, DAX, Power BI, Power Apps, and more' },
+    { id: 'python', name: 'Python', startYear: 2018, img: 'images/Python_badge.png', alt: 'Python logo', desc: 'Backend web development, data science, pipelienes, scripting, and more' },
+    { id: 'r', name: 'R', startYear: 2021, img: 'images/R_badge.png', alt: 'R logo', desc: 'Statistical analysis, data visualizations, financial modeling' },
+    { id: 'csharp', name: 'C#', startYear: 2024, img: 'images/CSharp_badge.png', alt: 'C# language', desc: 'Multiplatform app development with .NET MAUI' },
+    { id: 'c', name: 'C', startYear: 2024, img: 'images/C_badge.png', alt: 'C language', desc: 'Embedded systems, low-level utilities, and performance-focused code' },
     // add more skills here
-  ];
+  ].map(skill => ({ ...skill, years: getYearsExperience(skill.startYear) }));
 
   const track = document.getElementById('skills-carousel');
   const prevBtn = document.getElementById('skill-prev');
