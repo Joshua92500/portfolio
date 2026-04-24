@@ -272,22 +272,22 @@ a {
 }
 
 /* ============================================================
-   Portfolio
+   Projects
    ============================================================ */
-.portfolioitem {
+.projectsitem {
     padding: 0 35px;
     color: var(--color-text);
 }
-.portfolioitem:hover  { color: var(--color-green); }
-.portfolioitem:active { color: red; text-decoration: underline; }
+.projectsitem:hover  { color: var(--color-green); }
+.projectsitem:active { color: red; text-decoration: underline; }
 
-.portfolio-filter.active {
+.projects-filter.active {
     color: var(--color-bg-dark) !important;
     background-color: var(--color-green);
 }
 
-/* --- Portfolio Grid --- */
-.portfolio-grid {
+/* --- Projects Grid --- */
+.projects-grid {
     display: grid;
     grid-template-areas:
         "top-left  featured  side-tall"
@@ -298,7 +298,7 @@ a {
     height: 420px;
 }
 
-.portfolio-card {
+.projects-card {
     position: relative;
     overflow: hidden;
     border-radius: 10px;
@@ -306,24 +306,24 @@ a {
     background-color: var(--color-bg-dark);
     transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
-.portfolio-card:hover {
+.projects-card:hover {
     border-color: var(--color-accent);
     box-shadow: 0 0 18px rgba(63, 208, 201, 0.35);
 }
 
-.portfolio-card--empty {
+.projects-card--empty {
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
-.portfolio-empty-label {
+.projects-empty-label {
     color: var(--color-text-muted);
     font-size: 1rem;
     opacity: 0.5;
 }
 
-.portfolio-card__link {
+.projects-card__link {
     display: block;
     width: 100%;
     height: 100%;
@@ -332,18 +332,18 @@ a {
     color: inherit;
 }
 
-.portfolio-card__img {
+.projects-card__img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
     transition: transform 0.3s ease;
 }
-.portfolio-card:hover .portfolio-card__img {
+.projects-card:hover .projects-card__img {
     transform: scale(1.05);
 }
 
-.portfolio-card__overlay {
+.projects-card__overlay {
     position: absolute;
     inset: 0;
     background: linear-gradient(to top, rgba(2, 39, 44, 0.92) 0%, transparent 60%);
@@ -354,23 +354,23 @@ a {
     opacity: 0;
     transition: opacity 0.25s ease;
 }
-.portfolio-card:hover .portfolio-card__overlay { opacity: 1; }
+.projects-card:hover .projects-card__overlay { opacity: 1; }
 
-.portfolio-card__title {
+.projects-card__title {
     color: var(--color-text);
     font-size: 1.15rem;
     margin: 0 0 4px;
 }
 
-.portfolio-card__subtitle {
+.projects-card__subtitle {
     color: var(--color-text-muted);
     font-size: 0.85rem;
     margin: 0 0 8px;
 }
 
-.portfolio-card__tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.projects-card__tags { display: flex; flex-wrap: wrap; gap: 6px; }
 
-.portfolio-tag {
+.project-tag {
     background: rgba(63, 208, 201, 0.15);
     color: var(--color-accent);
     border-radius: 999px;
@@ -486,7 +486,7 @@ a {
         height: auto !important;
         overflow: visible;
     }
-    .portfolio-grid {
+    .projects-grid {
         grid-template-areas:
             "featured"
             "side-tall"
