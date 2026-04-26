@@ -75,6 +75,15 @@ const PROJECTS = [
         priority: 5,
         link: "https://github.com/Joshua92500/josh-halls-service-center"
     },
+    {
+        id: "guidance-system-simulation",
+        title: "Guidance System Simulation",
+        subtitle: "Simulated guidance system for autonomous vehicles using Python",
+        thumbnail: "static/images/projects/guidance_system_thumbnail.gif",
+        tags: ["simulation", "models", "oop", "ai"],
+        priority: 1,
+        link: "https://github.com/Joshua92500/guidance-system-simulation"
+    },
 ];
 
 const LAYOUT_SLOTS = [
