@@ -3,7 +3,8 @@ document.addEventListener("DOMContentLoaded", () => {
     { pos: 0, dir: "right" },
     { pos: 1, dir: "left" },
     { pos: 3, dir: "right" },
-    { pos: 6, dir: "right" }
+    { pos: 6, dir: "right" },
+    { pos: 9, dir: "right" }
   ];
 
   const entries = [
@@ -56,7 +57,7 @@ document.addEventListener("DOMContentLoaded", () => {
       side: "right",
       start: 6,
       end: 9,
-      title: "2025 – Present",
+      title: "2025 – 2026",
       institution: {
         url: "https://nashvillepressing.com/",
         name: "Nashville Record Pressing"
@@ -67,6 +68,23 @@ document.addEventListener("DOMContentLoaded", () => {
         "Managed and grew a software development team to deliver custom solutions",
         "Developed cross-platform applications and ERP integrations",
         "Optimized IT infrastructure, streamlining operations and reducing costs"
+      ]
+    },
+    {
+      side: "right",
+      start: 9,
+      end: 12,
+      title: "2026 – Present",
+      institution: {
+        url: "https://nashvillepressing.com/",
+        name: "Nashville Record Pressing"
+      },
+      degree: "Director of IT",
+      bullets: [
+        "Set the technology strategy and roadmap for manufacturing, business, and data systems",
+        "Lead the IT and software engineering organization, mentoring engineers and building high-performing teams",
+        "Own enterprise architecture across ERP, industrial control, and analytics platforms",
+        "Partner with executive leadership to align technology investments with company growth and operational goals"
       ]
     }
   ];

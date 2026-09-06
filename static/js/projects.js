@@ -84,6 +84,15 @@ const PROJECTS = [
         priority: 1,
         link: "https://github.com/Joshua92500/guidance-system-simulation"
     },
+    {
+        id: "quantitative-strategy-modeler",
+        title: "Quantitative Strategy Modeler",
+        subtitle: "Tool for modeling and backtesting quantitative trading strategies",
+        thumbnail: "static/images/projects/quantitative_modeler_thumbnail.gif",
+        tags: ["finance", "models", "oop", "ai"],
+        priority: 1,
+        link: "https://github.com/Joshua92500/quantitative-strategy-modeler"
+    },
 ];
 
 const LAYOUT_SLOTS = [

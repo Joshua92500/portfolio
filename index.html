@@ -42,37 +42,55 @@
         <div style="height: 95px"></div>
 
         <!-- Start Section Profile -->
-        <div class="container d-flex justify-content-between">
-            <div class="gap-2">
-                <h1 class="theme1" style="display: inline">Hello, <br />I am </h1>
-                <h1 class="theme3" style="display: inline">Josh</h1>
-                <h1 class="theme1" style="display: inline">.<br />A Systems Engineer</h1>
+        <section class="container hero">
+            <div class="hero-intro">
+                <p class="hero-eyebrow theme1">Hello, I'm</p>
+                <h1 class="hero-name">
+                    <span class="theme1">Joshua</span> <span class="theme3">Hall</span>
+                </h1>
+                <p class="hero-title theme1">Director of IT &middot; Systems Engineer</p>
+
+                <ul class="hero-socials" aria-label="Quick links">
+                    <li>
+                        <a href="https://www.linkedin.com/in/josh259"
+                           target="_blank" rel="noreferrer noopener"
+                           aria-label="LinkedIn (opens in new tab)" title="LinkedIn">
+                            <i class="fa-brands fa-linkedin"></i>
+                            <i class="fa-solid fa-arrow-up-right-from-square external-hint" aria-hidden="true"></i>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://github.com/Joshua92500"
+                           target="_blank" rel="noreferrer noopener"
+                           aria-label="GitHub (opens in new tab)" title="GitHub">
+                            <i class="fa-brands fa-github"></i>
+                            <i class="fa-solid fa-arrow-up-right-from-square external-hint" aria-hidden="true"></i>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="mailto:Joshua.hall259@gmail.com"
+                           aria-label="Email" title="Email">
+                            <i class="fa-solid fa-envelope"></i>
+                        </a>
+                    </li>
+                </ul>
             </div>
 
-            <div class="align-content-end justify-content-center theme6bg notchedbox p-1 text-end">
-                <div class="p-1 mt-3">
-                    <div class="theme1" style="text-align: start; padding-left: 32%">
-                        <h5>
-                            Systems engineer with 7 years of experience <br />
-                            in software development, finance, and data analytics. <br />
-                            I build data-driven solutions and automation for industrial and business operations.
-                        </h5>
-                    </div>
-
-                    <div>
-                        <h5 class="theme3" style="text-align: start; padding-left: 32%;">
-                            <a href="#skills" class="theme3">
-                                Learn more <span class="material-symbols-outlined">arrow_downward</span>
-                            </a>
-                        </h5>
-                    </div>
-                </div>
-
-                <div class="text-end">
-                    <a href="#contact" class="button2 btn btn-outline-info btn-lg px-4 me-sm-3 mb-3 fw-bold">Contact Me</a>
+            <div class="hero-card">
+                <p class="hero-bio">
+                    I lead IT and engineering teams that turn industrial and business complexity
+                    into reliable, data-driven operations &mdash; drawing on 8 years across software
+                    engineering, network operations, finance, and data analytics.
+                </p>
+                <div class="hero-actions">
+                    <a href="#skills" class="hero-link">
+                        Learn more
+                        <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span>
+                    </a>
+                    <a href="#contact" class="hero-cta">Contact me</a>
                 </div>
             </div>
-        </div>
+        </section>
 
         <!-- Start Section Skills -->
         <div class="container px-4 py-5 text-center" id="skills">
@@ -116,12 +134,10 @@
             </div>
             <ul class="nav nav-pills justify-content-center py-3" style="font-size: 18px">
                 <li class="nav-item border-end"><a href="#" class="nav-link projectsitem projects-filter active" data-filter="all">All</a></li>
-                <li class="nav-item border-end"><a href="#" class="nav-link projectsitem projects-filter" data-filter="industrial">Industrial</a></li>
                 <li class="nav-item border-end"><a href="#" class="nav-link projectsitem projects-filter" data-filter="embedded">Embedded</a></li>
                 <li class="nav-item border-end"><a href="#" class="nav-link projectsitem projects-filter" data-filter="fullstack">Full Stack</a></li>
                 <li class="nav-item border-end"><a href="#" class="nav-link projectsitem projects-filter" data-filter="ai">AI</a></li>
-                <li class="nav-item border-end"><a href="#" class="nav-link projectsitem projects-filter" data-filter="models">Models</a></li>
-                <li class="nav-item"><a href="#" class="nav-link projectsitem projects-filter" data-filter="statistics">Statistics</a></li>
+                <li class="nav-item"><a href="#" class="nav-link projectsitem projects-filter" data-filter="models">Models</a></li>
             </ul>
             <div class="container px-5">
                 <div class="projects-grid" id="projects-grid">
@@ -141,18 +157,24 @@
                 <div class="contact-card">
                     <a href="https://www.linkedin.com/in/josh259" target="_blank" rel="noreferrer noopener">
                         <i class="fa-brands fa-linkedin"></i> LinkedIn
+                        <i class="fa-solid fa-arrow-up-right-from-square external-icon" aria-hidden="true"></i>
+                        <span class="visually-hidden">(opens in new tab)</span>
                     </a>
                 </div>
 
                 <div class="contact-card">
                     <a href="resume.html" target="_blank" rel="noreferrer noopener">
                         <i class="fa-solid fa-file-pdf"></i> Resume
+                        <i class="fa-solid fa-arrow-up-right-from-square external-icon" aria-hidden="true"></i>
+                        <span class="visually-hidden">(opens in new tab)</span>
                     </a>
                 </div>
 
                 <div class="contact-card">
                     <a href="https://github.com/Joshua92500" target="_blank" rel="noreferrer noopener">
                         <i class="fa-brands fa-github"></i> GitHub
+                        <i class="fa-solid fa-arrow-up-right-from-square external-icon" aria-hidden="true"></i>
+                        <span class="visually-hidden">(opens in new tab)</span>
                     </a>
                 </div>
 
