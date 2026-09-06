@@ -14,7 +14,7 @@
         <link rel="stylesheet" type="text/css" href="static/css/stylesheet.css" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
     </head>
-    <body class="pb-4">
+    <body>
         <!-- Start Section Header -->
         <div class="container header shadow fixed-top">
             <nav class="navbar navbar-expand-md py-3">
@@ -33,12 +33,13 @@
                             <li class="nav-item"><a href="#skills" class="nav-link active theme1">About</a></li>
                             <li class="nav-item"><a href="#projects" class="nav-link theme1">Projects</a></li>
                             <li class="nav-item"><a href="#contact" class="nav-link theme1">Contact</a></li>
-                            <li class="nav-item"><a href="resume.html" target="_blank" rel="noreferrer noopener" class="nav-link theme1">Resume</a></li>
                         </ul>
                     </div>
                 </div>
             </nav>
         </div>
+
+        <div class="reveal-content">
         <div style="height: 95px"></div>
 
         <!-- Start Section Profile -->
@@ -146,50 +147,85 @@
             </div>
         </div>
 
-        <!-- Start Section Contact -->
-        <div class="container" id="contact">
-            <div class="container px-4 py-5 text-center">
-                <h1 class="pb-2 border-bottom theme1">Let's Get in Touch</h1>
-                <div class="theme1">I'd love to hear from you</div>
-            </div>
-
-            <div class="container contact-grid">
-                <div class="contact-card">
-                    <a href="https://www.linkedin.com/in/josh259" target="_blank" rel="noreferrer noopener">
-                        <i class="fa-brands fa-linkedin"></i> LinkedIn
-                        <i class="fa-solid fa-arrow-up-right-from-square external-icon" aria-hidden="true"></i>
-                        <span class="visually-hidden">(opens in new tab)</span>
-                    </a>
-                </div>
-
-                <div class="contact-card">
-                    <a href="resume.html" target="_blank" rel="noreferrer noopener">
-                        <i class="fa-solid fa-file-pdf"></i> Resume
-                        <i class="fa-solid fa-arrow-up-right-from-square external-icon" aria-hidden="true"></i>
-                        <span class="visually-hidden">(opens in new tab)</span>
-                    </a>
-                </div>
-
-                <div class="contact-card">
-                    <a href="https://github.com/Joshua92500" target="_blank" rel="noreferrer noopener">
-                        <i class="fa-brands fa-github"></i> GitHub
-                        <i class="fa-solid fa-arrow-up-right-from-square external-icon" aria-hidden="true"></i>
-                        <span class="visually-hidden">(opens in new tab)</span>
-                    </a>
-                </div>
-
-                <div class="contact-card">
-                    <a href="mailto:Joshua.hall259@gmail.com"> <i class="fa-solid fa-envelope"></i> Email </a>
-                </div>
-
-                <div class="contact-card"><i class="fa-solid fa-location-dot"></i> Nashville, TN</div>
+        <!-- Scroll cue into reveal panel -->
+        <div class="reveal-outro">
+            <span class="reveal-outro-hint">
+                Keep scrolling to connect
+                <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span>
+            </span>
+            <div class="reveal-wordmark" aria-hidden="true">
+                <span class="theme1">Get in</span> <span class="theme3">Touch</span>
             </div>
         </div>
 
+        </div>
+        <!-- End reveal-content -->
+
+        <!-- Start Section Contact (reveal panel) -->
+        <footer class="reveal-panel" id="contact">
+            <div class="reveal-panel-inner">
+                <div class="reveal-panel-header">
+                    <div class="reveal-panel-heading">
+                        <h1 class="theme1">Let's Get in Touch</h1>
+                        <p class="theme1">I'd love to hear from you</p>
+                        <a class="hero-cta" href="static/documents/resume.pdf" download="Joshua_Hall_Resume.pdf">
+                            <i class="fa-solid fa-download"></i> Download PDF
+                        </a>
+                    </div>
+
+                    <ul class="reveal-socials" aria-label="Contact links">
+                        <li>
+                            <a href="https://www.linkedin.com/in/josh259" target="_blank" rel="noreferrer noopener" aria-label="LinkedIn (opens in new tab)" title="LinkedIn">
+                                <span class="reveal-social-icon">
+                                    <i class="fa-brands fa-linkedin"></i>
+                                    <i class="fa-solid fa-arrow-up-right-from-square external-hint" aria-hidden="true"></i>
+                                </span>
+                                <span class="reveal-social-label">LinkedIn</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://github.com/Joshua92500" target="_blank" rel="noreferrer noopener" aria-label="GitHub (opens in new tab)" title="GitHub">
+                                <span class="reveal-social-icon">
+                                    <i class="fa-brands fa-github"></i>
+                                    <i class="fa-solid fa-arrow-up-right-from-square external-hint" aria-hidden="true"></i>
+                                </span>
+                                <span class="reveal-social-label">GitHub</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="mailto:Joshua.hall259@gmail.com" aria-label="Email" title="Email">
+                                <span class="reveal-social-icon">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </span>
+                                <span class="reveal-social-label">Email</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="resume-embed">
+                    <div class="resume-viewer" id="resumeViewer" data-lenis-prevent>
+                        <div class="resume-loading" id="resumeLoading">
+                            <div class="spinner"></div>
+                            <div class="loading-text">Loading Resume...</div>
+                        </div>
+                        <div class="resume-error" id="resumeError" hidden>
+                            <h2>Resume Not Available</h2>
+                            <p>The resume PDF has not been added yet.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+        <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
         <script src="static/js/script.js"></script>
         <script src="static/js/skills-carousel.js"></script>
         <script src="static/js/timeline.js"></script>
         <script src="static/js/projects.js"></script>
+        <script src="static/js/smooth-scroll.js"></script>
+        <script src="static/js/resume.js"></script>
     </body>
 </html>

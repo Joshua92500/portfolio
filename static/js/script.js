@@ -9,7 +9,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   /* --- Scroll-spy: highlight nav link matching visible section --- */
-  const sections = document.querySelectorAll("[id]");
+  const sections = document.querySelectorAll("#skills, #projects");
   const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
