@@ -1,17 +1,8 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const circles = [
-    { pos: 0, dir: "right" },
-    { pos: 1, dir: "left" },
-    { pos: 3, dir: "right" },
-    { pos: 6, dir: "right" },
-    { pos: 9, dir: "right" }
-  ];
-
   const entries = [
     {
-      side: "left",
-      start: 1,
-      end: 3,
+      start: 2021,
+      end: 2024,
       title: "2021 – 2024",
       institution: {
         url: "https://uew.pl/en/",
@@ -25,9 +16,8 @@ document.addEventListener("DOMContentLoaded", () => {
       ]
     },
     {
-      side: "right",
-      start: 0,
-      end: 3,
+      start: 2018,
+      end: 2024,
       title: "2018 – 2024",
       institution: { url: "", name: "Freelance" },
       degree: "Full Stack Engineer & Data Specialist",
@@ -38,9 +28,8 @@ document.addEventListener("DOMContentLoaded", () => {
       ]
     },
     {
-      side: "right",
-      start: 3,
-      end: 6,
+      start: 2024,
+      end: 2025,
       title: "2024 – 2025",
       institution: {
         url: "https://nashvillepressing.com/",
@@ -54,9 +43,8 @@ document.addEventListener("DOMContentLoaded", () => {
       ]
     },
     {
-      side: "right",
-      start: 6,
-      end: 9,
+      start: 2025,
+      end: 2026,
       title: "2025 – 2026",
       institution: {
         url: "https://nashvillepressing.com/",
@@ -71,9 +59,8 @@ document.addEventListener("DOMContentLoaded", () => {
       ]
     },
     {
-      side: "right",
-      start: 9,
-      end: 12,
+      start: 2026,
+      end: 9999,
       title: "2026 – Present",
       institution: {
         url: "https://nashvillepressing.com/",
@@ -89,92 +76,86 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   ];
 
+  // Order chronologically by start year so overlapping roles read in real time.
+  entries.sort((a, b) => a.start - b.start || a.end - b.end);
+
   const track = document.querySelector("#timeline .timeline-track");
   if (!track) return;
 
-  circles.forEach(({ pos, dir }) => {
-    const dot = document.createElement("div");
-    dot.className = "timeline-dot";
-    dot.dataset.pos = pos;
-    dot.dataset.dir = dir;
-    track.appendChild(dot);
-  });
+  const PX_PER_YEAR = 56;  // vertical scale so a period's duration is visible
+  const MIN_GAP = 22;      // minimum vertical gap between same-side cards
+  const currentYear = new Date().getFullYear();
+  const resolveEnd = (e) => (e.end >= 9999 ? currentYear + 1 : e.end);
+  const minYear = Math.min(...entries.map((e) => e.start));
 
-  entries.forEach((entry) => {
+  const items = entries.map((entry, i) => {
+    const side = i % 2 === 0 ? "left" : "right";
     const entryDiv = document.createElement("div");
-    entryDiv.className = `timeline-entry ${entry.side} theme1`;
-    entryDiv.dataset.start = entry.start;
-    entryDiv.dataset.end = entry.end;
+    entryDiv.className = `timeline-entry ${side}`;
 
-    let instHtml = entry.institution.url ?
-      `<a href="${entry.institution.url}"><i>${entry.institution.name}</i></a><br />`
-      : `<i>${entry.institution.name}</i><br />`;
+    const instHtml = entry.institution.url
+      ? `<a href="${entry.institution.url}" target="_blank" rel="noreferrer noopener"><i>${entry.institution.name}</i></a>`
+      : `<i>${entry.institution.name}</i>`;
 
-    let bulletHtml = "<ul>" + entry.bullets.map((b) => `<li>${b}</li>`).join("") + "</ul>";
+    const bulletHtml = "<ul>" + entry.bullets.map((b) => `<li>${b}</li>`).join("") + "</ul>";
 
     entryDiv.innerHTML = `
-      <strong>${entry.title}</strong><br />
-      ${instHtml}
-      ${entry.degree}<br /><br />
-      ${bulletHtml}
+      <div class="timeline-card theme1">
+        <span class="timeline-period">${entry.title}</span>
+        <h3 class="timeline-role">${entry.degree}</h3>
+        <div class="timeline-org">${instHtml}</div>
+        ${bulletHtml}
+      </div>
     `;
     track.appendChild(entryDiv);
+
+    return {
+      el: entryDiv,
+      card: entryDiv.querySelector(".timeline-card"),
+      side,
+      start: entry.start,
+      end: resolveEnd(entry)
+    };
   });
 
-  const entriesDom = track.querySelectorAll(".timeline-entry");
-  const dotsDom = track.querySelectorAll(".timeline-dot");
-
-  if (entriesDom.length || dotsDom.length) {
-    let minYear = Infinity,
-      maxYear = -Infinity;
-    entriesDom.forEach((e) => {
-      const start = parseFloat(e.dataset.start);
-      const end = parseFloat(e.dataset.end);
-      if (!isNaN(start) && start < minYear) minYear = start;
-      if (!isNaN(end) && end > maxYear) maxYear = end;
-    });
-    dotsDom.forEach((d) => {
-      const pos = parseFloat(d.dataset.pos);
-      if (!isNaN(pos) && pos < minYear) minYear = pos;
-      if (!isNaN(pos) && pos > maxYear) maxYear = pos;
-    });
-
-    const totalYears = maxYear - minYear;
-    const pixelsPerYear = 100;
-    const containerHeight = totalYears * pixelsPerYear;
-
-    document.getElementById("timeline").style.height = containerHeight + "px";
-
-    entriesDom.forEach((e) => {
-      const start = parseFloat(e.dataset.start);
-      const end = parseFloat(e.dataset.end);
-      const relStart = (start - minYear) / totalYears;
-      const relEnd = (end - minYear) / totalYears;
-      const top = relStart * containerHeight;
-      const height = (relEnd - relStart) * containerHeight;
-      e.style.top = `${top}px`;
-      e.style.height = `${height}px`;
-    });
-
-    dotsDom.forEach((dot) => {
-      const pos = parseFloat(dot.dataset.pos);
-      const dir = dot.dataset.dir || "right";
-      const relPos = (pos - minYear) / totalYears;
-      const top = relPos * containerHeight;
-      dot.style.top = `${top}px`;
-
-      const line = document.createElement("div");
-      line.classList.add("timeline-line", dir);
-      line.style.top = `${top + 6}px`;
-      track.appendChild(line);
-    });
-
-    let centerLine = track.querySelector(".timeline-center-line");
-    if (!centerLine) {
-      centerLine = document.createElement("div");
-      centerLine.classList.add("timeline-center-line");
-      track.appendChild(centerLine);
+  function layout() {
+    // On narrow screens, fall back to the stacked flow layout (CSS-driven).
+    if (window.matchMedia("(max-width: 767px)").matches) {
+      items.forEach((it) => {
+        it.el.style.top = "";
+        it.card.style.minHeight = "";
+      });
+      track.style.height = "";
+      return;
     }
-    centerLine.style.height = `${containerHeight}px`;
+
+    // Duration drives each card's minimum height so overlapping periods
+    // physically overlap across the center line; content can still grow taller.
+    items.forEach((it) => {
+      it.card.style.minHeight = `${(it.end - it.start) * PX_PER_YEAR}px`;
+    });
+
+    const bottoms = { left: -Infinity, right: -Infinity };
+    let maxBottom = 0;
+
+    items.forEach((it) => {
+      let top = (it.start - minYear) * PX_PER_YEAR;
+      if (top < bottoms[it.side] + MIN_GAP) top = bottoms[it.side] + MIN_GAP;
+      it.el.style.top = `${top}px`;
+      const bottom = top + it.el.offsetHeight;
+      bottoms[it.side] = bottom;
+      if (bottom > maxBottom) maxBottom = bottom;
+    });
+
+    track.style.height = `${maxBottom}px`;
   }
+
+  layout();
+  window.addEventListener("load", layout);
+
+  let resizeTimer = null;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(layout, 120);
+  });
 });

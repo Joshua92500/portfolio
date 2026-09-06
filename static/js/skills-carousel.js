@@ -24,76 +24,93 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (!track || !prevBtn || !nextBtn) return;
 
-  skills.forEach((s, idx) => {
+  const realCount = skills.length;
+
+  function buildSlide(skill, cloned) {
     const li = document.createElement('article');
     li.className = 'skill-slide';
-    li.setAttribute('data-index', idx);
-    li.setAttribute('role', 'listitem');
+    li.setAttribute('role', cloned ? 'presentation' : 'listitem');
+    if (cloned) li.setAttribute('aria-hidden', 'true');
     li.innerHTML = `
-      <img src="${s.img}" alt="${s.alt || s.name}" loading="lazy" />
-      <div class="skill-years">${s.yearsDisplay} Year${s.yearsDisplay === '<1' ? '' : s.years === 1 ? '' : 's'}</div>
-      <h3>${s.name}</h3>
-      <p>${s.desc}</p>
+      <img src="${skill.img}" alt="${cloned ? '' : (skill.alt || skill.name)}" loading="lazy" />
+      <div class="skill-years">${skill.yearsDisplay} Year${skill.yearsDisplay === '<1' ? '' : skill.years === 1 ? '' : 's'}</div>
+      <h3>${skill.name}</h3>
+      <p>${skill.desc}</p>
     `;
-    track.appendChild(li);
+    return li;
+  }
+
+  // Three copies: [clones][real][clones]. We live in the middle copy and
+  // silently recenter after each transition so the loop never snaps.
+  [...skills, ...skills, ...skills].forEach((skill, i) => {
+    track.appendChild(buildSlide(skill, i < realCount || i >= realCount * 2));
   });
 
-  // State
-  let currentIndex = 0;
-
-  // Helpers
   const slides = Array.from(track.querySelectorAll('.skill-slide'));
-  const slideCount = slides.length;
+
+  // Start centered on the first real slide in the middle copy.
+  let currentIndex = realCount;
 
   function updateNote() {
-    const s = skills[currentIndex];
+    const s = skills[currentIndex % realCount];
     const yearText = s.yearsDisplay === '<1' ? '<1 year' : `${s.years} year${s.years === 1 ? '' : 's'}`;
     note.textContent = `${s.name} — ${yearText}`;
   }
 
-  function showIndex(index) {
-    currentIndex = ((index % slideCount) + slideCount) % slideCount;
+  function positionTo(index, animate) {
+    currentIndex = index;
 
-    const viewportWidth = viewport.clientWidth;
     const slide = slides[currentIndex];
-    const slideLeft = slide.offsetLeft;
-    const slideWidth = slide.offsetWidth;
+    const centerX = (slide.offsetLeft + slide.offsetWidth / 2) - (viewport.clientWidth / 2);
 
-    const centerX = (slideLeft + (slideWidth / 2)) - (viewportWidth / 2);
-    track.style.transform = `translateX(${ -centerX }px)`;
+    if (!animate) track.style.transition = 'none';
+    track.style.transform = `translateX(${-centerX}px)`;
 
     slides.forEach((s, i) => s.classList.toggle('center', i === currentIndex));
-
     updateNote();
+
+    if (!animate) {
+      // Force reflow so the jump applies before transitions are restored.
+      void track.offsetHeight;
+      track.style.transition = '';
+    }
   }
 
-  // Movement arrows
-  prevBtn.addEventListener('click', () => showIndex(currentIndex - 1));
-  nextBtn.addEventListener('click', () => showIndex(currentIndex + 1));
-
-  // Keyboard navigation
-  viewport.addEventListener('keydown', (ev) => {
-    if (ev.key === 'ArrowLeft') {
-      ev.preventDefault();
-      showIndex(currentIndex - 1);
-    } else if (ev.key === 'ArrowRight') {
-      ev.preventDefault();
-      showIndex(currentIndex + 1);
+  // After a move lands in a clone copy, jump to the identical middle slide.
+  track.addEventListener('transitionend', (ev) => {
+    if (ev.propertyName !== 'transform') return;
+    if (currentIndex < realCount) {
+      positionTo(currentIndex + realCount, false);
+    } else if (currentIndex >= realCount * 2) {
+      positionTo(currentIndex - realCount, false);
     }
   });
 
-  // Center a clicked slide
-  slides.forEach((s, i) => {
-    s.addEventListener('click', () => showIndex(i));
+  const move = (delta) => positionTo(currentIndex + delta, true);
+
+  prevBtn.addEventListener('click', () => move(-1));
+  nextBtn.addEventListener('click', () => move(1));
+
+  viewport.addEventListener('keydown', (ev) => {
+    if (ev.key === 'ArrowLeft') {
+      ev.preventDefault();
+      move(-1);
+    } else if (ev.key === 'ArrowRight') {
+      ev.preventDefault();
+      move(1);
+    }
   });
 
-  // Resize handler to re-center on viewport size changes
+  slides.forEach((s, i) => s.addEventListener('click', () => positionTo(i, true)));
+
   let resizeTimer = null;
   window.addEventListener('resize', () => {
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(() => showIndex(currentIndex), 120);
+    resizeTimer = setTimeout(() => positionTo(currentIndex, false), 120);
   });
 
-  // Initialize position
-  requestAnimationFrame(() => showIndex(1));
+  // Recenter once images have loaded and their widths are final.
+  window.addEventListener('load', () => positionTo(currentIndex, false));
+
+  requestAnimationFrame(() => positionTo(currentIndex, false));
 });
