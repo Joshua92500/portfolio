@@ -15,6 +15,8 @@
     --color-text-light:  #c1f6ec;
     --color-gold:        #ffd86b;
     --color-border:      rgba(63, 208, 201, 0.22);
+    --pointer-x:         50vw;
+    --pointer-y:         50vh;
 }
 
 /* ============================================================
@@ -76,6 +78,40 @@ body::after {
 a {
     color: var(--color-text);
     text-decoration: none;
+}
+
+.pointer-effects {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+        circle 145px at var(--pointer-x) var(--pointer-y),
+        rgba(84, 247, 238, 0.075),
+        rgba(63, 208, 201, 0.03) 34%,
+        transparent 72%
+    );
+    transition: opacity 240ms ease;
+}
+
+.pointer-effects.is-active {
+    opacity: 1;
+}
+
+.reveal-content > :not(.pointer-effects) {
+    position: relative;
+    z-index: 1;
+}
+
+.header {
+    position: fixed;
+    z-index: 3;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pointer-effects { transition: none; }
 }
 
 /* ============================================================
