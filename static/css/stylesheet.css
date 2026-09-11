@@ -554,6 +554,58 @@ a {
     border-color: var(--color-accent-bright);
     box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
 }
+.timeline-card:focus-visible {
+    outline: 2px solid var(--color-accent-bright);
+    outline-offset: 4px;
+}
+
+.timeline-card-content {
+    transition: opacity 0.25s ease;
+}
+
+.timeline-skills {
+    position: absolute;
+    inset: auto 0 0;
+    z-index: 1;
+    min-height: 54%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 2.5rem 1.4rem 1.3rem;
+    border-radius: 0 0 11px 11px;
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        rgba(2, 39, 44, 0.94) 34%,
+        rgba(2, 39, 44, 0.99) 100%
+    );
+    opacity: 0;
+    transform: translateY(8px);
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.timeline-card:hover .timeline-skills,
+.timeline-card:focus-within .timeline-skills {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.timeline-skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+}
+
+.timeline-skill {
+    padding: 0.3rem 0.65rem;
+    border: 1px solid rgba(63, 208, 201, 0.3);
+    border-radius: 999px;
+    background: rgba(63, 208, 201, 0.1);
+    color: var(--color-text-light);
+    font-size: 0.78rem;
+    line-height: 1.2;
+}
 
 /* Dotted connector from the card to the center line */
 .timeline-card::before {

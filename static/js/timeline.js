@@ -9,6 +9,11 @@ document.addEventListener("DOMContentLoaded", () => {
         name: "Wroclaw University of Economics and Business"
       },
       degree: "B.S. in Finance",
+      skills: [
+        "Financial Analysis",
+        "Modeling",
+        "R / VBA"
+      ],
       bullets: [
         "Studied finance and business analysis in an international setting",
         "Developed proficiency in financial modeling and data analysis",
@@ -21,6 +26,11 @@ document.addEventListener("DOMContentLoaded", () => {
       title: "2018 – 2024",
       institution: { url: "", name: "Freelance" },
       degree: "Full Stack Engineer & Data Specialist",
+      skills: [
+        "Web Development",
+        "Python & SQL",
+        "Data Analytics"
+      ],
       bullets: [
         "Developed full-stack web apps using Python, SQL, etc.",
         "Conducted data analysis with Excel, Python, R, Power BI, and Tableau",
@@ -36,6 +46,11 @@ document.addEventListener("DOMContentLoaded", () => {
         name: "Nashville Record Pressing"
       },
       degree: "Business Systems Specialist",
+      skills: [
+        "Automation",
+        "Software Development",
+        "Reporting"
+      ],
       bullets: [
         "Developed proprietary software for real-time industrial monitoring and automation",
         "Built and integrated data pipelines and reporting systems with Python, R, and Power BI",
@@ -51,6 +66,11 @@ document.addEventListener("DOMContentLoaded", () => {
         name: "Nashville Record Pressing"
       },
       degree: "Systems Engineer",
+      skills: [
+        "Software Leadership",
+        "Networking",
+        "ERP Systems"
+      ],
       bullets: [
         "Lead software development initiatives for manufacturing workflows",
         "Managed and grew a software development team to deliver custom solutions",
@@ -67,6 +87,11 @@ document.addEventListener("DOMContentLoaded", () => {
         name: "Nashville Record Pressing"
       },
       degree: "Director of IT",
+      skills: [
+        "IT Strategy",
+        "Infrastructure",
+        "Team Leadership"
+      ],
       bullets: [
         "Set the technology strategy and roadmap for manufacturing, business, and data systems",
         "Lead the IT and software engineering organization, mentoring engineers and building high-performing teams",
@@ -98,13 +123,21 @@ document.addEventListener("DOMContentLoaded", () => {
       : `<i>${entry.institution.name}</i>`;
 
     const bulletHtml = "<ul>" + entry.bullets.map((b) => `<li>${b}</li>`).join("") + "</ul>";
+    const skillsHtml = entry.skills
+      .map((skill) => `<span class="timeline-skill">${skill}</span>`)
+      .join("");
 
     entryDiv.innerHTML = `
-      <div class="timeline-card theme1">
-        <span class="timeline-period">${entry.title}</span>
-        <h3 class="timeline-role">${entry.degree}</h3>
-        <div class="timeline-org">${instHtml}</div>
-        ${bulletHtml}
+      <div class="timeline-card theme1" tabindex="0">
+        <div class="timeline-card-content">
+          <span class="timeline-period">${entry.title}</span>
+          <h3 class="timeline-role">${entry.degree}</h3>
+          <div class="timeline-org">${instHtml}</div>
+          ${bulletHtml}
+        </div>
+        <div class="timeline-skills" aria-label="Skill highlights">
+          <div class="timeline-skill-list">${skillsHtml}</div>
+        </div>
       </div>
     `;
     track.appendChild(entryDiv);
