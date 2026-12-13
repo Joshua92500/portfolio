@@ -15,9 +15,9 @@ document.addEventListener("DOMContentLoaded", () => {
         "R / VBA"
       ],
       bullets: [
-        "Studied finance and business analysis in an international setting",
-        "Developed proficiency in financial modeling and data analysis",
-        "Applied programming skills using R and VBA for financial solutions"
+        "Studied finance and business analysis in an international environment",
+        "Applied financial modeling and data analysis to business questions",
+        "Used Python, R, and VBA for statistical analysis and mathematical modeling in finance"
       ]
     },
     {
@@ -25,16 +25,16 @@ document.addEventListener("DOMContentLoaded", () => {
       end: 2024,
       title: "2018 – 2024",
       institution: { url: "", name: "Freelance" },
-      degree: "Full Stack Engineer & Data Specialist",
+      degree: "Full-Stack Developer & Data Specialist",
       skills: [
         "Web Development",
         "Python & SQL",
         "Data Analytics"
       ],
       bullets: [
-        "Developed full-stack web apps using Python, SQL, etc.",
-        "Conducted data analysis with Excel, Python, R, Power BI, and Tableau",
-        "Designed and managed databases with complex SQL querying"
+        "Built web applications and databases for client needs",
+        "Used Python and SQL to develop and support data-driven solutions",
+        "Analyzed and presented data using tools including Excel, R, Power BI, and Tableau"
       ]
     },
     {
@@ -52,9 +52,9 @@ document.addEventListener("DOMContentLoaded", () => {
         "Reporting"
       ],
       bullets: [
-        "Developed proprietary software for real-time industrial monitoring and automation",
-        "Built and integrated data pipelines and reporting systems with Python, R, and Power BI",
-        "Automated workflows and improved accuracy through scripting, custom-built processes, and API integration"
+        "Connected business and production systems to streamline everyday workflows",
+        "Built monitoring and analytics tools for real-time industrial monitoring and automation",
+        "Used scripts, APIs, data pipelines, and reporting tools to reduce manual work"
       ]
     },
     {
@@ -65,17 +65,16 @@ document.addEventListener("DOMContentLoaded", () => {
         url: "https://nashvillepressing.com/",
         name: "Nashville Record Pressing"
       },
-      degree: "Systems Engineer",
+      degree: "Senior Software Developer & Systems Engineer",
       skills: [
         "Software Leadership",
         "Networking",
         "ERP Systems"
       ],
       bullets: [
-        "Lead software development initiatives for manufacturing workflows",
-        "Managed and grew a software development team to deliver custom solutions",
-        "Developed cross-platform applications and ERP integrations",
-        "Optimized IT infrastructure, streamlining operations and reducing costs"
+        "Led the internal software development team on business and manufacturing initiatives",
+        "Improved enterprise and industrial networks with a focus on security and reliability",
+        "Advanced the ERP implementation by designing manufacturing workflows and deploying supporting infrastructure"
       ]
     },
     {
@@ -93,10 +92,10 @@ document.addEventListener("DOMContentLoaded", () => {
         "Team Leadership"
       ],
       bullets: [
-        "Set the technology strategy and roadmap for manufacturing, business, and data systems",
-        "Lead the IT and software engineering organization, mentoring engineers and building high-performing teams",
-        "Own enterprise architecture across ERP, industrial control, and analytics platforms",
-        "Partner with executive leadership to align technology investments with company growth and operational goals"
+        "Lead technology strategy, IT operations, and team development for a manufacturer with more than 200 employees",
+        "Lowered annualized technology costs by more than $150,000 and reduced managed service provider hours by over 75%",
+        "Built a security and compliance program aligned with MPA standards and led independent TPN audits",
+        "Modernized IT and industrial infrastructure while strengthening internal technical capabilities"
       ]
     }
   ];

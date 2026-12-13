@@ -13,24 +13,6 @@
 
 const PROJECTS = [
     {
-        id: "machine-monitor",
-        title: "Machine Monitor",
-        subtitle: "Live machine telemetry and status tracking using OPC UA protocol",
-        thumbnail: "static/images/projects/wonhee.gif",
-        tags: ["industrial", "embedded"],
-        priority: 1,
-        link: "#"
-    },
-    {
-        id: "loan-amortization-cobol",
-        title: "Loan Amortization in COBOL",
-        subtitle: "COBOL implementation of a loan amortization schedule generator",
-        thumbnail: "static/images/projects/amortization_thumbnail.png",
-        tags: ["finance", "business", "models", "legacy"],
-        priority: 4,
-        link: "https://github.com/Joshua92500/loan-amortization-cobol"
-    },
-    {
         id: "sodalis",
         title: "Sodalis",
         subtitle: "AI Terminal Companion",
@@ -50,7 +32,7 @@ const PROJECTS = [
     },
     {
         id: "md5-hasher-assembly",
-        title: "MD5 Hasher in Assembly",
+        title: "MD5 Hasher in Assembly (WIP)",
         subtitle: "x86-64 Assembly implementation of the MD5 hashing algorithm for Linux",
         thumbnail: "static/images/projects/md5_asm_thumbnail.png",
         tags: ["embedded", "cryptography", "legacy"],
@@ -67,15 +49,6 @@ const PROJECTS = [
         link: "https://github.com/Joshua92500/portfolio-var-model"
     },
     {
-        id: "josh-halls-service-center",
-        title: "Josh Hall's Service Center",
-        subtitle: "Full-featured Django web application for managing auto service center operations",
-        thumbnail: "static/images/projects/jhsc_thumbnail.png",
-        tags: ["fullstack", "web", "business"],
-        priority: 5,
-        link: "https://github.com/Joshua92500/josh-halls-service-center"
-    },
-    {
         id: "guidance-system-simulation",
         title: "Guidance System Simulation",
         subtitle: "Simulated guidance system for autonomous vehicles using Python",
@@ -83,15 +56,6 @@ const PROJECTS = [
         tags: ["simulation", "models", "oop", "ai"],
         priority: 1,
         link: "https://github.com/Joshua92500/guidance-system-simulation"
-    },
-    {
-        id: "quantitative-strategy-modeler",
-        title: "Quantitative Strategy Modeler",
-        subtitle: "Tool for modeling and backtesting quantitative trading strategies",
-        thumbnail: "static/images/projects/quantitative_strategy_modeler_thumbnail.png",
-        tags: ["finance", "models", "oop", "ai"],
-        priority: 1,
-        link: "https://github.com/Joshua92500/quantitative-strategy-modeler"
     },
 ];
 

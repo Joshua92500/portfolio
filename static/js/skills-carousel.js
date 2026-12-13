@@ -3,7 +3,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const skills = [
     { id: 'office', name: 'Office', startYear: 2018, img: 'static/images/badges/Office_badge.png', alt: 'Office badge', desc: 'Power Automate, Excel VBA Spreadsheets, DAX, Power BI, Power Apps, and more' },
-    { id: 'python', name: 'Python', startYear: 2018, img: 'static/images/badges/Python_badge.png', alt: 'Python logo', desc: 'Backend web development, data science, pipelienes, scripting, and more' },
+    { id: 'python', name: 'Python', startYear: 2018, img: 'static/images/badges/Python_badge.png', alt: 'Python logo', desc: 'Backend web development, data science, pipelines, scripting, and more' },
     { id: 'linux', name: 'Linux', startYear: 2018, img: 'static/images/badges/tux.png', alt: 'Tux Linux logo', desc: 'System administration, server operations, and infrastructure management' },
     { id: 'r', name: 'R', startYear: 2021, img: 'static/images/badges/R_badge.png', alt: 'R logo', desc: 'Statistical analysis, data visualizations, financial modeling' },
     { id: 'fortinet', name: 'Fortinet', startYear: 2024, img: 'static/images/badges/fortinet.png', alt: 'Fortinet logo', desc: 'Network security, firewall administration, and secure infrastructure operations' },
